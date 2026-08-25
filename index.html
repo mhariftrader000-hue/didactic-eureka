@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>I Love You ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Noto+Sans+Bengali:wght@400;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 20% 20%, #ff4d8d55, transparent 35%),
+        radial-gradient(circle at 80% 80%, #9b5cff55, transparent 35%),
+        linear-gradient(135deg, #16001f, #3b003f, #16001f);
+
+    font-family: 'Noto Sans Bengali', sans-serif;
+}
+
+/* Floating lights */
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: #ff4f9a44;
+    filter: blur(80px);
+    animation: float 6s infinite alternate ease-in-out;
+}
+
+body::before {
+    top: -80px;
+    left: -80px;
+}
+
+body::after {
+    bottom: -80px;
+    right: -80px;
+    background: #8a4dff44;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(40px, 30px) scale(1.2);
+    }
+}
+
+/* Glass Card */
+.glass {
+    position: relative;
+    width: 90%;
+    max-width: 430px;
+    padding: 50px 25px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 30px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+
+    z-index: 2;
+}
+
+/* Main Love Text */
+.love {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(42px, 12vw, 68px);
+    color: white;
+
+    text-shadow:
+        0 0 10px #ff4d9d,
+        0 0 25px #ff4d9d,
+        0 0 45px #ff1f87;
+
+    animation: heartbeat 1.4s infinite ease-in-out;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+/* Click Area */
+.click-box {
+    margin-top: 35px;
+    cursor: pointer;
+    display: inline-block;
+    padding: 13px 25px;
+
+    border-radius: 50px;
+
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+
+    color: white;
+    font-size: 23px;
+    font-weight: 800;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.2),
+        inset 0 0 15px rgba(255,255,255,0.08);
+
+    animation: clickPulse 1.5s infinite;
+    transition: 0.3s;
+}
+
+.click-box:hover {
+    transform: scale(1.08);
+    background: rgba(255,255,255,0.25);
+}
+
+@keyframes clickPulse {
+    0%, 100% {
+        box-shadow: 0 0 10px #ff4d9d55;
+    }
+
+    50% {
+        box-shadow: 0 0 30px #ff4d9d;
+    }
+}
+
+/* Final Message */
+.final {
+    display: none;
+    margin-top: 30px;
+
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+
+    color: #fff;
+
+    text-shadow:
+        0 0 10px #ff4d9d,
+        0 0 25px #ff4d9d;
+
+    animation: showMessage 0.8s ease forwards;
+}
+
+@keyframes showMessage {
+    from {
+        opacity: 0;
+        transform: scale(0.5) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Heart particles */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff5caa;
+    font-size: 25px;
+    animation: rise 4s linear forwards;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes rise {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-100vh) scale(1.8) rotate(20deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glass">
+
+    <div class="love">
+        I Love You ❤️
+    </div>
+
+    <div class="click-box" onclick="showLove()">
+        👉 ক্লিক
+    </div>
+
+    <div class="final" id="finalMessage">
+       🥵 তরে নায় মিম রে 🥵
+    </div>
+
+</div>
+
+<script>
+
+function showLove() {
+
+    const message = document.getElementById("finalMessage");
+
+    message.style.display = "block";
+
+    // Create floating hearts
+    for (let i = 0; i < 25; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize =
+            (15 + Math.random() * 25) + "px";
+
+        heart.style.animationDuration =
+            (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+}
+
+</script>
+
+</body>
+</html>
